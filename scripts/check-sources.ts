@@ -15,8 +15,9 @@ for (const family of FAMILIES) {
     if (!response.ok) {
       verdict = `BROKEN (HTTP ${response.status})`;
     } else {
-      const rows = parseRows(unwrapJsonp(await response.text()));
-      verdict = rows.length > 0 ? `ok (${rows.length} properties)` : "BROKEN (no properties)";
+      const body = unwrapJsonp(await response.text());
+      const rows: unknown = typeof body === "string" ? parseRows(body) : body;
+      verdict = Array.isArray(rows) && rows.length > 0 ? `ok (${rows.length} properties)` : "BROKEN (no properties)";
     }
   } catch (error) {
     const reason = error instanceof Error ? (error.cause instanceof Error ? error.cause.message : error.message) : String(error);

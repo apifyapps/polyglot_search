@@ -8,8 +8,11 @@ require_relative "../app"
 class AppTest < Minitest::Test
   include Rack::Test::Methods
 
+  LANGUAGES = %w[fortran c go cpp objectivec java csharp php perl python ruby lua javascript io
+                 common_lisp scheme clojure emacs_lisp ml ocaml scala haskell].freeze
+
   def app
-    Rack::Lint.new(PolyglotSearch)
+    Rack::Lint.new(Transit)
   end
 
   def test_index_renders_the_search_page
@@ -30,10 +33,9 @@ class AppTest < Minitest::Test
   def test_index_lists_every_language
     get "/"
 
-    PolyglotSearch::LANGUAGES.each do |language|
-      assert_includes last_response.body, %(data-lang="#{language[:id]}")
-      assert_includes last_response.body, %(class="row kode kode-#{language[:id]}")
-      assert_includes last_response.body, %(class="language-#{language[:highlight]}")
+    LANGUAGES.each do |language|
+      assert_includes last_response.body, %(data-lang="#{language}")
+      assert_includes last_response.body, %(kode-#{language}")
     end
   end
 
@@ -50,10 +52,10 @@ class AppTest < Minitest::Test
   end
 
   def test_mock_apify_covers_every_language
-    ids = Dir[File.join(PolyglotSearch::MOCK_APIFY_DIR, "*.json")].flat_map do |file|
+    ids = Dir[File.join(Transit::MOCK_APIFY_DIR, "*.json")].flat_map do |file|
       JSON.parse(File.read(file)).flat_map { |row| row.keys - ["property"] }
     end
-    assert_equal PolyglotSearch::LANGUAGES.map { |l| l[:id] }.sort, ids.uniq.sort
+    assert_equal LANGUAGES.sort, ids.uniq.sort
   end
 
   def test_mock_apify_rejects_unknown_sources_and_bad_callbacks

@@ -1,3 +1,6 @@
+- languages = ['fortran','c','go','cpp','objectivec','java','csharp','php','perl','python','ruby','lua','javascript','io','common_lisp','scheme','clojure','emacs_lisp','ml','ocaml','scala','haskell']
+- language_display_names = ['Fortran','C','Go','C++','Obj C','Java','C#','PHP','Perl','Python','Ruby','Lua','Javascript','IO','Common Lisp','Scheme','Clojure','Emacs Lisp','ML','OCaml','Scala','Haskell']
+- language_highlight_class = ['cpp  ','cpp','go','cpp','objectivec','java','cs','php','perl','python','ruby','lua','javascript','javascript','lisp','lisp','lisp','lisp','haskell','haskell','scala','haskell']
 .content
   .row
     .col-12.title
@@ -18,23 +21,22 @@
     &nbsp;
   .row
     .how-do-i.col-md-8
-      %label{for: 'property'} How do I Code
+      How do I Code
       %input#property.form-control{placeholder: 'Ex. Hello World', list: 'properties', autocomplete: 'off'}
       ?
       %datalist#properties
+    .col-md-4
   .row
-    #status.col-md-8.text-muted{role: 'status'}
-  .row
-    .col-md-8
-      %ul.nav.nav-pills.languages
-        - languages.each do |language|
+    .languages.col-md-8
+      %ul.nav.nav-pills
+        - languages.each_with_index do |language, index|
           %li.nav-item
-            %a.nav-link.language.disabled{href: '#', data: {lang: language[:id]}, aria: {disabled: 'true'}}
-              = language[:name]
-  - languages.each do |language|
-    .row.kode{class: "kode-#{language[:id]}", style: 'display:none'}
-      .col-md-8
-        .kode-language
-          = language[:name]
+            %a.nav-link.language.disabled{href: '#', "data-lang" => "#{language}"}
+              = language_display_names[index]
+  - languages.each_with_index do |language, index|
+    .row.kode.col-md-8{class: "kode-#{language}", style: "display:none"}
+      .kode-language
+        = language_display_names[index]
+      %div
         %pre
-          %code{class: "language-#{language[:highlight]}"}
+          %code{class: "#{language_highlight_class[index]}"}

@@ -1,64 +1,73 @@
 import $ from "jquery";
 import hljs from "./highlight.ts";
-import { DEFAULT_APIFY_URL, FAMILIES, buildIndex, familyUrl, findProperty, propertyNames, toCodeText, type PropertyIndex } from "./polyglot.ts";
+import { DEFAULT_APIFY_URL, FAMILIES, buildIndex, codeText, familyUrl, type PropertyIndex } from "./polyglot.ts";
+
+let languageProperties: PropertyIndex = {};
 
 $(() => {
   // The page can point at another APIfy server (or the local mock) with data-apify-url.
   const apifyUrl = document.body.dataset.apifyUrl || DEFAULT_APIFY_URL;
-  let languageProperties: PropertyIndex = {};
 
   // The APIfy API answers over JSONP. jQuery 4 no longer turns `callback=?` into JSONP
   // by itself, so ask for it explicitly.
-  const requests = FAMILIES.map((family) =>
-    $.ajax({ url: familyUrl(apifyUrl, family), dataType: "jsonp", jsonp: "callback", timeout: 15000 }),
-  );
+  const requests = FAMILIES.map((family) => $.ajax({ url: familyUrl(apifyUrl, family), dataType: "jsonp", jsonp: "callback" }));
 
-  $.when(...requests)
-    .done((...responses: unknown[][]) => {
-      // With several requests, each response is [data, status, jqXHR].
-      languageProperties = buildIndex(responses.map((response) => response[0]));
-      bindSearch();
-      bindLanguages();
-    })
-    .fail(() => {
-      $("#status").text(`Couldn't load the code examples from APIfy (${apifyUrl}).`);
-    });
+  $.when(...requests).done((...responses: [string, ...unknown[]][]) => {
+    // With several requests, each response is [data, status, jqXHR].
+    languageProperties = buildIndex(responses.map((response) => response[0]));
+    bindAutocomplete();
+    bindLanguages();
+  });
 
-  function bindSearch(): void {
-    // Suggest properties as the user types (replaces the Bootstrap 2 typeahead plugin).
+  function bindAutocomplete(): void {
+    // Bootstrap 5 has no typeahead, so a <datalist> lists the properties, and picking one
+    // (its exact name) shows it, as the typeahead's onselect did.
     $("#properties")
       .empty()
-      .append(propertyNames(languageProperties).map((name) => $("<option>").attr("value", name)));
+      .append(Object.keys(languageProperties).map((property) => $("<option>").attr("value", property)));
     $("#property").on("input change", function () {
-      const property = findProperty(languageProperties, String($(this).val() ?? ""));
-      if (property) showProperty(property);
+      const property = String($(this).val() ?? "");
+      if (Object.hasOwn(languageProperties, property)) {
+        showProperty(property);
+      }
     });
   }
 
   function showProperty(property: string): void {
     $(".kode").hide();
-    $(".language").removeClass("active").addClass("disabled").attr("aria-disabled", "true");
-    for (const [lang, code] of Object.entries(languageProperties[property] ?? {})) {
-      $(`.language[data-lang="${lang}"]`).removeClass("disabled").addClass("active").removeAttr("aria-disabled");
-      const kode = $(`.kode-${lang}`);
-      kode.find("code").each((_, element) => highlight(element, toCodeText(code) || "-"));
-      kode.show();
+    $(".language").removeClass("active").addClass("disabled");
+    const propertyCode = languageProperties[property];
+    const propertyLanguages = Object.keys(propertyCode);
+    for (let i = 0; i < propertyLanguages.length; i++) {
+      const lang = propertyLanguages[i];
+      const code = propertyCode[lang] || "-";
+      $(`.language[data-lang="${lang}"]`).removeClass("disabled").addClass("active");
+      $(`.kode-${lang}`).find("code").html(code);
+      $(`.kode-${lang}`).show();
     }
+    highlightCode();
   }
 
   function bindLanguages(): void {
-    $(".language").on("click", function (event) {
-      event.preventDefault();
-      if ($(this).hasClass("disabled")) return;
-      $(this).toggleClass("active");
-      const lang = String($(this).data("lang"));
-      $(`.kode-${lang}`).toggle($(this).hasClass("active"));
+    $(".language").on("click", function () {
+      if (!$(this).hasClass("disabled")) {
+        $(this).toggleClass("active");
+        const lang = $(this).attr("data-lang");
+        if ($(this).hasClass("active")) {
+          $(`.kode-${lang}`).show();
+        } else {
+          $(`.kode-${lang}`).hide();
+        }
+      }
     });
   }
 
-  function highlight(element: HTMLElement, code: string): void {
-    element.textContent = code;
-    delete element.dataset.highlighted;
-    hljs.highlightElement(element);
+  function highlightCode(): void {
+    $("pre code").each((_, element) => {
+      // highlight.js 11 highlights textContent, so turn <br> into newlines first.
+      element.textContent = codeText(element);
+      delete element.dataset.highlighted;
+      hljs.highlightElement(element);
+    });
   }
 });
