@@ -1,0 +1,32 @@
+[
+  {
+    "property": "hello world",
+    "lua": "print(\"Hello, World!\")",
+    "javascript": "console.log(\"Hello, World!\");",
+    "io": "\"Hello, World!\" println"
+  },
+  {
+    "property": "comment",
+    "lua": "-- comment",
+    "javascript": "// comment",
+    "io": "// comment<br># comment"
+  },
+  {
+    "property": "string length",
+    "lua": "string.len(\"hello\")",
+    "javascript": "\"hello\".length",
+    "io": "\"hello\" size"
+  },
+  {
+    "property": "ternary operator",
+    "lua": "x &gt; 0 and x or -x",
+    "javascript": "x &gt; 0 ? x : -x",
+    "io": "if(x &gt; 0, x, x negate)"
+  },
+  {
+    "property": "define function",
+    "lua": "function add(a, b)<br>  return a + b<br>end",
+    "javascript": "function add(a, b) {<br>  return a + b;<br>}",
+    "io": "add := method(a, b, a + b)"
+  }
+]

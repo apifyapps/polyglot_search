@@ -1,2 +1,3 @@
-require './app'
-run Transit
+require_relative "app"
+
+run PolyglotSearch

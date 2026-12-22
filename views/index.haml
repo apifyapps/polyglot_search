@@ -1,12 +1,9 @@
-- languages = ['fortran','c','go','cpp','objectivec','java','csharp','php','perl','python','ruby','lua','javascript','io','common_lisp','scheme','clojure','emacs_lisp','ml','ocaml','scala','haskell']
-- language_display_names = ['Fortran','C','Go','C++','Obj C','Java','C#','PHP','Perl','Python','Ruby','Lua','Javascript','IO','Common Lisp','Scheme','Clojure','Emacs Lisp','ML','OCaml','Scala','Haskell']
-- language_highlight_class = ['cpp  ','cpp','go','cpp','objectivec','java','cs','php','perl','python','ruby','lua','javascript','javascript','lisp','lisp','lisp','lisp','haskell','haskell','scala','haskell']
 .content
   .row
-    .span12.title
+    .col-12.title
       Polyglot Programmer
   .row
-    .span4.offset4.caption
+    .col-md-4.offset-md-4.caption
       Built with
       %a{href: "http://hyperpolyglot.org", target: '_blank'}
         Hyperpolyglot
@@ -14,28 +11,30 @@
       %a{href: "http://apify.heroku.com/resources/4ffc4e5075d798000100001d", target: '_blank'}
         APIfy.
       (Fork on
-      %a{href: "https://github.com/apifyapps/polyglot_search/blob/master/public/javascripts/app.js", target: '_blank'} 
+      %a{href: "https://github.com/apifyapps/polyglot_search/blob/master/src/app.ts", target: '_blank'}
         Github
       )
   .row
     &nbsp;
   .row
-    .how-do-i.span8
-      How do I Code
-      %input#property{placeholder: 'Ex. Hello World'}
+    .how-do-i.col-md-8
+      %label{for: 'property'} How do I Code
+      %input#property.form-control{placeholder: 'Ex. Hello World', list: 'properties', autocomplete: 'off'}
       ?
-    .span4
+      %datalist#properties
   .row
-    .languages.span8
-      %ul.nav.nav-pills
-        - languages.each_with_index do |language, index|
-          %li.language.disabled{class: "language-#{language}"}
-            %a{href: '#', "data-lang" => "#{language}"}
-              = language_display_names[index]
-  - languages.each_with_index do |language, index|
-    .row.kode.span8{class: "kode-#{language}", style: "display:none"}
-      .kode-language
-        = language_display_names[index]
-      %div
+    #status.col-md-8.text-muted{role: 'status'}
+  .row
+    .col-md-8
+      %ul.nav.nav-pills.languages
+        - languages.each do |language|
+          %li.nav-item
+            %a.nav-link.language.disabled{href: '#', data: {lang: language[:id]}, aria: {disabled: 'true'}}
+              = language[:name]
+  - languages.each do |language|
+    .row.kode{class: "kode-#{language[:id]}", style: 'display:none'}
+      .col-md-8
+        .kode-language
+          = language[:name]
         %pre
-          %code{class: "#{language_highlight_class[index]}"}
+          %code{class: "language-#{language[:highlight]}"}

@@ -1,0 +1,32 @@
+[
+  {
+    "property": "hello world",
+    "c": "#include &lt;stdio.h&gt;<br><br>int main(void)<br>{<br>\tprintf(\"Hello, World!\\n\");<br>\treturn 0;<br>}",
+    "go": "fmt.Println(\"Hello, World!\")",
+    "fortran": "print *, 'Hello, World!'"
+  },
+  {
+    "property": "comment",
+    "c": "/* comment */",
+    "go": "// comment",
+    "fortran": "! comment"
+  },
+  {
+    "property": "string length",
+    "c": "strlen(\"hello\")",
+    "go": "len(\"hello\")",
+    "fortran": "len('hello')"
+  },
+  {
+    "property": "ternary operator",
+    "c": "x &gt; 0 ? x : -x",
+    "go": "<em>none</em>",
+    "fortran": "merge(x, -x, x &gt; 0)"
+  },
+  {
+    "property": "define function",
+    "c": "int add(int a, int b)<br>{<br>\treturn a + b;<br>}",
+    "go": "func add(a int, b int) int {<br>\treturn a + b<br>}",
+    "fortran": "integer function add(a, b)<br>  integer, intent(in) :: a, b<br>  add = a + b<br>end function add"
+  }
+]

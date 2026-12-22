@@ -1,0 +1,37 @@
+[
+  {
+    "property": "hello world",
+    "cpp": "std::cout &lt;&lt; \"Hello, World!\" &lt;&lt; std::endl;",
+    "objectivec": "NSLog(@\"Hello, World!\");",
+    "java": "System.out.println(\"Hello, World!\");",
+    "csharp": "System.Console.WriteLine(\"Hello, World!\");"
+  },
+  {
+    "property": "comment",
+    "cpp": "// comment",
+    "objectivec": "// comment",
+    "java": "// comment",
+    "csharp": "// comment"
+  },
+  {
+    "property": "string length",
+    "cpp": "std::string(\"hello\").length()",
+    "objectivec": "[@\"hello\" length]",
+    "java": "\"hello\".length()",
+    "csharp": "\"hello\".Length"
+  },
+  {
+    "property": "ternary operator",
+    "cpp": "x &gt; 0 ? x : -x",
+    "objectivec": "x &gt; 0 ? x : -x",
+    "java": "x &gt; 0 ? x : -x",
+    "csharp": "x &gt; 0 ? x : -x"
+  },
+  {
+    "property": "define function",
+    "cpp": "int add(int a, int b)<br>{<br>  return a + b;<br>}",
+    "objectivec": "- (int)add:(int)a to:(int)b<br>{<br>  return a + b;<br>}",
+    "java": "public static int add(int a, int b) {<br>  return a + b;<br>}",
+    "csharp": "public static int Add(int a, int b)<br>{<br>  return a + b;<br>}"
+  }
+]

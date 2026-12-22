@@ -1,0 +1,27 @@
+{
+  "name": "polyglot_search",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "check-sources": "node scripts/check-sources.ts",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "highlight.js": "^11.13.0",
+    "jquery": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/jquery": "^4.0.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "sass": "^2.3.0",
+    "typescript": "^7.1.2"
+  }
+}
