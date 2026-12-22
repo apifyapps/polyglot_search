@@ -1,0 +1,37 @@
+[
+  {
+    "property": "hello world",
+    "ml": "print \"Hello, World!\\n\";",
+    "ocaml": "print_endline \"Hello, World!\";;",
+    "scala": "println(\"Hello, World!\")",
+    "haskell": "main = putStrLn \"Hello, World!\""
+  },
+  {
+    "property": "comment",
+    "ml": "(* comment *)",
+    "ocaml": "(* comment *)",
+    "scala": "// comment",
+    "haskell": "-- comment"
+  },
+  {
+    "property": "string length",
+    "ml": "size \"hello\"",
+    "ocaml": "String.length \"hello\"",
+    "scala": "\"hello\".length",
+    "haskell": "length \"hello\""
+  },
+  {
+    "property": "ternary operator",
+    "ml": "if x &gt; 0 then x else ~x",
+    "ocaml": "if x &gt; 0 then x else -x",
+    "scala": "if (x &gt; 0) x else -x",
+    "haskell": "if x &gt; 0 then x else -x"
+  },
+  {
+    "property": "define function",
+    "ml": "fun add a b = a + b",
+    "ocaml": "let add a b = a + b",
+    "scala": "def add(a: Int, b: Int): Int = a + b",
+    "haskell": "add :: Int -&gt; Int -&gt; Int<br>add a b = a + b"
+  }
+]

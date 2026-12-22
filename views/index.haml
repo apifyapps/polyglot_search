@@ -3,10 +3,10 @@
 - language_highlight_class = ['cpp  ','cpp','go','cpp','objectivec','java','cs','php','perl','python','ruby','lua','javascript','javascript','lisp','lisp','lisp','lisp','haskell','haskell','scala','haskell']
 .content
   .row
-    .span12.title
+    .col-12.title
       Polyglot Programmer
   .row
-    .span4.offset4.caption
+    .col-md-4.offset-md-4.caption
       Built with
       %a{href: "http://hyperpolyglot.org", target: '_blank'}
         Hyperpolyglot
@@ -14,26 +14,27 @@
       %a{href: "http://apify.heroku.com/resources/4ffc4e5075d798000100001d", target: '_blank'}
         APIfy.
       (Fork on
-      %a{href: "https://github.com/apifyapps/polyglot_search/blob/master/public/javascripts/app.js", target: '_blank'} 
+      %a{href: "https://github.com/apifyapps/polyglot_search/blob/master/src/app.ts", target: '_blank'}
         Github
       )
   .row
     &nbsp;
   .row
-    .how-do-i.span8
+    .how-do-i.col-md-8
       How do I Code
-      %input#property{placeholder: 'Ex. Hello World'}
+      %input#property.form-control{placeholder: 'Ex. Hello World', list: 'properties', autocomplete: 'off'}
       ?
-    .span4
+      %datalist#properties
+    .col-md-4
   .row
-    .languages.span8
+    .languages.col-md-8
       %ul.nav.nav-pills
         - languages.each_with_index do |language, index|
-          %li.language.disabled{class: "language-#{language}"}
-            %a{href: '#', "data-lang" => "#{language}"}
+          %li.nav-item
+            %a.nav-link.language.disabled{href: '#', "data-lang" => "#{language}"}
               = language_display_names[index]
   - languages.each_with_index do |language, index|
-    .row.kode.span8{class: "kode-#{language}", style: "display:none"}
+    .row.kode.col-md-8{class: "kode-#{language}", style: "display:none"}
       .kode-language
         = language_display_names[index]
       %div

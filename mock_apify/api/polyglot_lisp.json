@@ -1,0 +1,37 @@
+[
+  {
+    "property": "hello world",
+    "common_lisp": "(format t \"Hello, World!~%\")",
+    "scheme": "(display \"Hello, World!\")<br>(newline)",
+    "clojure": "(println \"Hello, World!\")",
+    "emacs_lisp": "(message \"Hello, World!\")"
+  },
+  {
+    "property": "comment",
+    "common_lisp": "; comment",
+    "scheme": "; comment",
+    "clojure": "; comment",
+    "emacs_lisp": "; comment"
+  },
+  {
+    "property": "string length",
+    "common_lisp": "(length \"hello\")",
+    "scheme": "(string-length \"hello\")",
+    "clojure": "(count \"hello\")",
+    "emacs_lisp": "(length \"hello\")"
+  },
+  {
+    "property": "ternary operator",
+    "common_lisp": "(if (&gt; x 0) x (- x))",
+    "scheme": "(if (&gt; x 0) x (- x))",
+    "clojure": "(if (&gt; x 0) x (- x))",
+    "emacs_lisp": "(if (&gt; x 0) x (- x))"
+  },
+  {
+    "property": "define function",
+    "common_lisp": "(defun add (a b)<br>  (+ a b))",
+    "scheme": "(define (add a b)<br>  (+ a b))",
+    "clojure": "(defn add [a b]<br>  (+ a b))",
+    "emacs_lisp": "(defun add (a b)<br>  (+ a b))"
+  }
+]

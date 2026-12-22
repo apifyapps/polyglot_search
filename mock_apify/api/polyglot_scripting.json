@@ -1,0 +1,37 @@
+[
+  {
+    "property": "hello world",
+    "perl": "print \"Hello, World!\\n\";",
+    "php": "echo \"Hello, World!\\n\";",
+    "python": "print(\"Hello, World!\")",
+    "ruby": "puts \"Hello, World!\""
+  },
+  {
+    "property": "comment",
+    "perl": "# comment",
+    "php": "// comment<br># comment",
+    "python": "# comment",
+    "ruby": "# comment"
+  },
+  {
+    "property": "string length",
+    "perl": "length(\"hello\")",
+    "php": "strlen(\"hello\")",
+    "python": "len(\"hello\")",
+    "ruby": "\"hello\".length"
+  },
+  {
+    "property": "ternary operator",
+    "perl": "$x &gt; 0 ? $x : -$x",
+    "php": "$x &gt; 0 ? $x : -$x",
+    "python": "x if x &gt; 0 else -x",
+    "ruby": "x &gt; 0 ? x : -x"
+  },
+  {
+    "property": "define function",
+    "perl": "sub add {<br>  my ($a, $b) = @_;<br>  return $a + $b;<br>}",
+    "php": "function add($a, $b) {<br>  return $a + $b;<br>}",
+    "python": "def add(a, b):<br>    return a + b",
+    "ruby": "def add(a, b)<br>  a + b<br>end"
+  }
+]

@@ -1,0 +1,32 @@
+.app-content {
+  font-family: Helvetica, sans-serif;
+}
+
+.title {
+  padding: 10px;
+  font-size: 30px;
+}
+
+.caption {
+  margin-left: 20px;
+}
+
+.how-do-i {
+  font-size: 24px;
+}
+
+#property {
+  display: inline-block;
+  min-height: 40px;
+  font-size: 24px;
+  width: 60%;
+}
+
+.languages .nav-link.disabled {
+  color: #999;
+  cursor: default;
+}
+
+.kode-language {
+  font-weight: bold;
+}
